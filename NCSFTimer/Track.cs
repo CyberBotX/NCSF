@@ -390,17 +390,11 @@ public class Track : NCSFCommon.Track
 
 		bool usePatch0 = false;
 
-		Track track = new()
-		{
-			Player = new Player()
-		};
+		Track track = new();
 		track.Init();
 		track.Start(data, 0);
-		track.Player.SequenceMain();
 		int dataLength = data.Length;
 
-		byte tracks = 1;
-		byte finishedTracks = 0;
 		try
 		{
 			while (track.CurrentPos < dataLength)
@@ -428,7 +422,7 @@ public class Track : NCSFCommon.Track
 				{
 					_ = track.ReadU8(); // par
 					_ = track.ParseValue(valueType ?? ValueType.VLV); // length
-					if (finishedTracks == 0 && patches.Count == 0)
+					if (patches.Count == 0)
 						usePatch0 = true;
 					continue;
 				}
@@ -452,7 +446,6 @@ public class Track : NCSFCommon.Track
 							case SSEQCommand.OpenTrack:
 								_ = track.ReadU8(); // par
 								_ = track.ReadU24(); // off
-								++tracks;
 								break;
 							case SSEQCommand.Goto:
 								_ = track.ReadU24(); // off
@@ -479,15 +472,9 @@ public class Track : NCSFCommon.Track
 							case SSEQCommand.AllocateTrack:
 								_ = track.ReadU16(); // trackMask
 								break;
-							case SSEQCommand.End:
-								++finishedTracks;
-								break;
 						}
 						break;
 				}
-
-				if (finishedTracks == tracks)
-					break;
 			}
 		}
 		// This catch is here so we can still get the patches even if there is a failure in reading the sequence,
