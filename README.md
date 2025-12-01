@@ -24,7 +24,7 @@ NCSF specifically only handles music in the SDAT container format.
 
 ## History of NCSF
 
-NCSF came about around in 2013 some time after I had attempted to make a 2SF set for Phoenix Wright: Ace Attoeney: Trails and Tribulations,
+NCSF came about around in 2013 some time after I had attempted to make a 2SF set for Phoenix Wright: Ace Attorney: Trails and Tribulations,
 and was unable to get any audio from the Legacy of Ys driver that most 2SFs use, specifically all the music unique to that game (the 2SF
 rip was able to play any of the music from the previous 2 games that was in Trials and Tribulations). While I do not know the exact reason
 for why this happened, my gut feeling is that the Legacy of Ys version of the SSEQ player could not handle the position of newer music
