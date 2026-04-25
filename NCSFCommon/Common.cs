@@ -1,5 +1,3 @@
-using System.Linq.Expressions;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using CommunityToolkit.Diagnostics;
@@ -18,75 +16,90 @@ public static class Common
 		internal int _version;
 	}
 
-	/// <summary>
-	/// Get a <see cref="Memory{T}" /> view over a <see cref="List{T}" />'s data.
-	/// Items should not be added or removed from the <see cref="List{T}" /> while the <see cref="Memory{T}" /> is in use.
-	/// </summary>
-	/// <remarks>
-	/// This method is based off of the source code for <see cref="System.Runtime.InteropServices.CollectionsMarshal.AsSpan" />, but to
-	/// create a <see cref="Memory{T}" /> instead and without all the extra checks. It is valid with at least .NET 5, but it relies on the
-	/// internal fields of <see cref="List{T}" /> and is not guaranteed to continue to work in future .NET versions. It is likely to still
-	/// work, though, as both _items and _size are listed as part of binary serialization. This technique is found in multiple places
-	/// online.
-	/// </remarks>
 	/// <param name="list">The list to get the data view over.</param>
-	public static Memory<T> AsMemory<T>(this List<T> list)
+	extension<T>(List<T> list)
 	{
-		var proxy = Unsafe.As<List<T>, ListProxy<T>>(ref list);
-		return new(proxy._items, 0, proxy._size);
+		/// <summary>
+		/// Get a <see cref="Memory{T}" /> view over a <see cref="List{T}" />'s data.
+		/// Items should not be added or removed from the <see cref="List{T}" /> while the <see cref="Memory{T}" /> is in use.
+		/// </summary>
+		/// <remarks>
+		/// This method is based off of the source code for <see cref="System.Runtime.InteropServices.CollectionsMarshal.AsSpan" />, but to
+		/// create a <see cref="Memory{T}" /> instead and without all the extra checks. It is valid with at least .NET 5, but it relies on the
+		/// internal fields of <see cref="List{T}" /> and is not guaranteed to continue to work in future .NET versions. It is likely to still
+		/// work, though, as both _items and _size are listed as part of binary serialization. This technique is found in multiple places
+		/// online.
+		/// </remarks>
+		public Memory<T> AsMemory()
+		{
+			var proxy = Unsafe.As<List<T>, ListProxy<T>>(ref list);
+			return new(proxy._items, 0, proxy._size);
+		}
 	}
 
-	/// <summary>
-	/// Replacement for removed ToByte method from DotNext's EnumConverter, converts an enum type to a <see langword="byte" />.
-	/// </summary>
 	/// <typeparam name="T">The enum type to convert from.</typeparam>
 	/// <param name="enum">The enum to convert from.</param>
-	/// <returns>The enum as a <see langword="byte" />.</returns>
-	public static byte ToByte<T>(this T @enum) where T : struct, Enum => new Enum<T>(@enum).ConvertChecked<byte>();
+	extension<T>(T @enum) where T : struct, Enum
+	{
+		/// <summary>
+		/// Replacement for removed ToByte method from DotNext's EnumConverter, converts an enum type to a <see langword="byte" />.
+		/// </summary>
+		/// <returns>The enum as a <see langword="byte" />.</returns>
+		public byte ToByte() => new Enum<T>(@enum).ConvertChecked<byte>();
+	}
 
-	/// <summary>
-	/// Replacement for removed ToEnum method from DotNext's EnumConverter, converts a <see langword="byte" /> byte to an enum.
-	/// </summary>
-	/// <typeparam name="T">The enum type to convert to.</typeparam>
 	/// <param name="num">The <see langword="byte" /> to convert to an enum.</param>
-	/// <returns>The <see langword="byte" /> as an enum.</returns>
-	public static T ToEnum<T>(this byte num) where T : struct, Enum => Enum<T>.CreateChecked(num);
+	extension(byte num)
+	{
+		/// <summary>
+		/// Replacement for removed ToEnum method from DotNext's EnumConverter, converts a <see langword="byte" /> byte to an enum.
+		/// </summary>
+		/// <typeparam name="T">The enum type to convert to.</typeparam>
+		/// <returns>The <see langword="byte" /> as an enum.</returns>
+		public T ToEnum<T>() where T : struct, Enum => Enum<T>.CreateChecked(num);
+	}
 
 	/// <summary>
 	/// "DATA" as bytes.
 	/// </summary>
 	public static readonly ReadOnlyMemory<byte> DataBytes = "DATA"u8.ToArray();
 
-	/// <summary>
-	/// Reads a null-terminated string (with the characters being single bytes) from the span.
-	/// </summary>
 	/// <param name="span">The <see cref="ReadOnlySpan{T}" /> to read from.</param>
-	/// <returns>The string that was read.</returns>
-	public static string ReadNullTerminatedString(this ReadOnlySpan<byte> span)
+	extension(ReadOnlySpan<byte> span)
 	{
-		List<char> chars = [];
-		char chr;
-		int pos = 0;
-		do
+		/// <summary>
+		/// Reads a null-terminated string (with the characters being single bytes) from the span.
+		/// </summary>
+		/// <returns>The string that was read.</returns>
+		public string ReadNullTerminatedString()
 		{
-			chr = (char)span[pos++];
-			if (chr != 0)
-				chars.Add(chr);
-		} while (chr != 0);
-		return new(chars.AsSpan());
+			List<char> chars = [];
+			char chr;
+			int pos = 0;
+			do
+			{
+				chr = (char)span[pos++];
+				if (chr != 0)
+					chars.Add(chr);
+			} while (chr != 0);
+			return new(chars.AsSpan());
+		}
 	}
 
-	/// <summary>
-	/// Writes a null-terminated string (with the characters being single bytes) to the span.
-	/// </summary>
 	/// <param name="span">The <see cref="Span{T}" /> to write to.</param>
-	/// <param name="str">The string to write.</param>
-	public static void WriteNullTerminatedString(this Span<byte> span, string str)
+	extension(Span<byte> span)
 	{
-		int pos = 0;
-		foreach (char chr in str)
-			span[pos++] = (byte)chr;
-		span[pos] = 0;
+		/// <summary>
+		/// Writes a null-terminated string (with the characters being single bytes) to the span.
+		/// </summary>
+		/// <param name="str">The string to write.</param>
+		public void WriteNullTerminatedString(string str)
+		{
+			int pos = 0;
+			foreach (char chr in str)
+				span[pos++] = (byte)chr;
+			span[pos] = 0;
+		}
 	}
 
 	/// <summary>
@@ -229,17 +242,20 @@ public static class Common
 		} * 1000;
 	}
 
-	/// <summary>
-	/// Get the length that <paramref name="value" /> would be when converted to a variable-length value.
-	/// </summary>
 	/// <param name="value">The value to check.</param>
-	/// <returns>The length that <paramref name="value" /> would be when converted to a variable-length value.</returns>
-	public static int VLVLength(this int value) => value switch
+	extension(int value)
 	{
-		>= 0x1000_0000 => 5,
-		>= 0x0020_0000 => 4,
-		>= 0x0000_4000 => 3,
-		>= 0x0000_0080 => 2,
-		_ => 1
-	};
+		/// <summary>
+		/// Get the length that <paramref name="value" /> would be when converted to a variable-length value.
+		/// </summary>
+		/// <returns>The length that <paramref name="value" /> would be when converted to a variable-length value.</returns>
+		public int VLVLength() => value switch
+		{
+			>= 0x1000_0000 => 5,
+			>= 0x0020_0000 => 4,
+			>= 0x0000_4000 => 3,
+			>= 0x0000_0080 => 2,
+			_ => 1
+		};
+	}
 }
