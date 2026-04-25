@@ -18,11 +18,11 @@ class SWAVWrapper
 		CollectionsMarshal.SetCount(this.data, register.Source!.Data.Length + 2 * Channel.SincWidth);
 		var data = this.data.AsSpan();
 		Span<float> span = stackalloc float[Channel.SincWidth];
-		span.Fill(register.Source!.Data[0]); // TODO: Test if this works better with 0 or the first sample
+		span.Fill(register.Source.Data[0]); // TODO: Test if this works better with 0 or the first sample
 		span.CopyTo(data);
-		register.Source!.Data.CopyTo(data[Channel.SincWidth..]);
+		register.Source.Data.CopyTo(data[Channel.SincWidth..]);
 		if (register.RepeatMode == 1)
-			register.Source!.Data.Slice((int)register.LoopStart, Channel.SincWidth).CopyTo(data[^Channel.SincWidth..]);
+			register.Source.Data.Slice((int)register.LoopStart, Channel.SincWidth).CopyTo(data[^Channel.SincWidth..]);
 		else
 		{
 			span.Clear();

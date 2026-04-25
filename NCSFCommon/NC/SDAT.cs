@@ -494,8 +494,7 @@ public class SDAT : NDSStandardHeader
 			{
 				Entry.Bank += (ushort)sdat1BANKCount;
 				Entry.Player += (byte)sdat1PLAYERCount;
-				if (Entry.SSEQ is not null)
-					Entry.SSEQ.EntryNumber = (int)i;
+				_ = Entry.SSEQ?.EntryNumber = (int)i;
 			}
 		}
 
@@ -510,8 +509,7 @@ public class SDAT : NDSStandardHeader
 				for (int j = 0; j < 4; ++j)
 					if (waveArchives[j] != ushort.MaxValue)
 						Entry.ReplaceWaveArchive(j, (ushort)(waveArchives[j] + sdat1WAVEARCCount));
-				if (Entry.SBNK is not null)
-					Entry.SBNK.EntryNumber = (int)i;
+				_ = Entry.SBNK?.EntryNumber = (int)i;
 			}
 		}
 
@@ -520,8 +518,7 @@ public class SDAT : NDSStandardHeader
 		for (uint i = sdat1WAVEARCCount; i < newWAVEARCcount; ++i)
 		{
 			var (_, Entry) = wavearcINFOEntries[(int)i];
-			if (Entry?.SWAR is not null)
-				Entry.SWAR.EntryNumber = (int)i;
+			_ = Entry?.SWAR?.EntryNumber = (int)i;
 		}
 
 		newSDAT.INFOSection.PLAYERRecord.ExpandNumberOfEntries((uint)newPLAYERcount);
@@ -724,8 +721,7 @@ public class SDAT : NDSStandardHeader
 				if (Common.IncludeFilename(iEntry.OriginalFilename, iEntry.SDATNumber, includesAndExcludes) == Common.KeepType.Exclude)
 				{
 					excludedSSEQs.Add(i);
-					if (alreadyFound.Value is not null)
-						_ = alreadyFound.Value.Remove(i);
+					_ = alreadyFound.Value?.Remove(i);
 					continue;
 				}
 
@@ -983,7 +979,7 @@ public class SDAT : NDSStandardHeader
 				if (!SYMBEntry.StartsWith("SSEQ"))
 					sseq.Filename = $"{i:X4} - {SYMBEntry}";
 			}
-			bankSYMBEntries = this.SYMBSection!.BANKRecord.Entries;
+			bankSYMBEntries = this.SYMBSection.BANKRecord.Entries;
 			bankINFOEntries = this.INFOSection.BANKRecord.Entries;
 			for (uint i = 0, num = (uint)SBNKsToKeep.Count; i < num; ++i)
 			{
@@ -994,7 +990,7 @@ public class SDAT : NDSStandardHeader
 					this.SYMBSection.BANKRecord.SetEntry(i, (SYMBOffset, $"SBNK{INFOEntry!.FileID:X4}"));
 				}
 			}
-			wavearcSYMBEntries = this.SYMBSection!.WAVEARCRecord.Entries;
+			wavearcSYMBEntries = this.SYMBSection.WAVEARCRecord.Entries;
 			wavearcINFOEntries = this.INFOSection.WAVEARCRecord.Entries;
 			for (uint i = 0, num = (uint)SWARsToKeep.Count; i < num; ++i)
 			{
@@ -1005,7 +1001,7 @@ public class SDAT : NDSStandardHeader
 					this.SYMBSection.WAVEARCRecord.SetEntry(i, (SYMBOffset, $"SWAR{INFOEntry!.FileID:X4}"));
 				}
 			}
-			playerSYMBEntries = this.SYMBSection!.PLAYERRecord.Entries;
+			playerSYMBEntries = this.SYMBSection.PLAYERRecord.Entries;
 			for (uint i = 0, num = (uint)PLAYERsToKeep.Count; i < num; ++i)
 			{
 				var (SYMBOffset, SYMBEntry) = playerSYMBEntries[(int)i];

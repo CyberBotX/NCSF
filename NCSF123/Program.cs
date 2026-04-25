@@ -138,6 +138,7 @@ public static class Program
 				}
 
 				using MiniAudioEngine audioEngine = new();
+				audioEngine.UpdateAudioDevicesInfo();
 
 				if (audioEngine.PlaybackDevices.Length == 0)
 				{
@@ -173,8 +174,8 @@ public static class Program
 				using var playbackDevice = audioEngine.InitializePlaybackDevice(selectedDeviceInfo, format);
 
 				using NCSFPlayerStream stream = new(args.ArgInput!, (uint)sampleRate, interpolation, skipSilence, defaultLengthInMS,
-					defaultFadeInMS, replayGain!.Value, clipProtect!.Value, false, volume, channelMutes, trackMutes, false);
-				using RawDataProvider provider = new(stream, SampleFormat.F32, sampleRate, 2);
+					defaultFadeInMS, replayGain.Value, clipProtect.Value, false, volume, channelMutes, trackMutes, false);
+				using RawDataProvider provider = new(stream, format.Format);
 				SoundPlayer player = new(audioEngine, format, provider);
 
 				Console.WriteLine("Current song");
@@ -267,7 +268,7 @@ public static class Program
 					return 1;
 				}
 				using NCSFPlayerStream stream = new(args.ArgInput!, (uint)sampleRate, interpolation, skipSilence, defaultLengthInMS,
-					defaultFadeInMS, replayGain!.Value, clipProtect!.Value, args.OptForever, volume, channelMutes, trackMutes, false);
+					defaultFadeInMS, replayGain.Value, clipProtect.Value, args.OptForever, volume, channelMutes, trackMutes, false);
 				Stream output;
 				int bitrate = -1;
 				if (args.OptOutput == "-")

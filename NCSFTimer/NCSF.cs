@@ -78,7 +78,7 @@ public static class NCSF
 			else
 				length = oldLength;
 		}
-		if (length is null || length.Time == -1)
+		if ((length?.Time ?? -1) == -1)
 		{
 			// This means that time was unable to be calculated for the sequence at all and should remove all the length-related tags.
 			_ = tags.Remove("fade");
@@ -89,7 +89,7 @@ public static class NCSF
 		else
 		{
 			// This means we got a time and should add it to the tags.
-			tags.AddOrReplace(("fade", $"{(length.Type == PlayerTimeType.Loop ? fadeLoop : fadeOneShot)}"));
+			tags.AddOrReplace(("fade", $"{(length!.Type == PlayerTimeType.Loop ? fadeLoop : fadeOneShot)}"));
 			if (length.Time == 0)
 				length.Time = 1;
 			string lengthString = Common.SecondsToString(float.Ceiling(length.Time));

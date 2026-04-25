@@ -218,14 +218,12 @@ public static class NCSF
 		Span<char> rawTags = stackalloc char[encoding.GetCharCount(span)];
 		_ = encoding.GetChars(span, rawTags);
 		Span<Range> tagPairRanges = stackalloc Range[System.MemoryExtensions.Count(rawTags, '\n') + 1];
-		int numTags = ((ReadOnlySpan<char>)rawTags).Split(tagPairRanges, '\n',
-			StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+		int numTags = rawTags.Split(tagPairRanges, '\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 		Span<Range> tagRanges = stackalloc Range[2];
 		foreach (var range in tagPairRanges[..numTags])
 		{
 			var tag = rawTags[range];
-			int pieces =
-				((ReadOnlySpan<char>)tag).Split(tagRanges, '=', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+			int pieces = tag.Split(tagRanges, '=', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 			if (pieces == 2)
 			{
 				string nameStr = $"{tag[tagRanges[0]]}";

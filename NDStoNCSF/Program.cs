@@ -666,8 +666,8 @@ class Program
 					if (Offset != 0 && Entry is not null)
 					{
 						if (Entry.SSEQ!.Filename!.StartsWith("SSEQ"))
-							Entry.SSEQ!.Filename = $"{i:X4} - {Entry.SSEQ!.Filename}";
-						string minincsfFilename = $"{Entry.SSEQ!.Filename}.minincsf";
+							Entry.SSEQ.Filename = $"{i:X4} - {Entry.SSEQ.Filename}";
+						string minincsfFilename = $"{Entry.SSEQ.Filename}.minincsf";
 
 						var thisTags = tags.Clone();
 						string fullFilename = Entry.FullFilename(sdatNumber > 1);

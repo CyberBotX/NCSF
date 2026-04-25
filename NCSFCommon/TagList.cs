@@ -40,5 +40,5 @@ public class TagList : KeyedCollection<string, (string Name, string Value)>
 	/// Creates a clone of the tag list.
 	/// </summary>
 	/// <returns>A clone of the tag list.</returns>
-	public TagList Clone() => [..this];
+	public TagList Clone() => [.. this];
 }

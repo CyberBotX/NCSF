@@ -1,6 +1,6 @@
 Primary repository on [GitHub](https://github.com/CyberBotX/NCSF).
 
-[.NET]: https://dotnet.microsoft.com/en-us/download/dotnet/9.0
+[.NET]: https://dotnet.microsoft.com/en-us/download/dotnet/10.0
 
 # NCSF
 
@@ -15,9 +15,9 @@ encounter one, I'd like to know, so please contact me using one of the methods l
 ## What is this?
 
 This is a collection of libraries and utilities, written in C#, for working with NCSF files. NCSF is short for
-"Nitro Composer Sound Format" and is a PSF-style music format for playing Ninteod DS music that utilized Nintendo's 1st-party SDAT
+"Nitro Composer Sound Format" and is a PSF-style music format for playing Nintendo DS music that utilized Nintendo's 1st-party SDAT
 (Sound Data) container for SSEQ (Sound Sequence) files. Nitro Composer was the internal name of the tools used to create the SDAT
-containers. NCSF was created to superceed the 2SF format, which is also for playing DS music. The difference between 2SF and NCSF is that
+containers. NCSF was created to supersede the 2SF format, which is also for playing DS music. The difference between 2SF and NCSF is that
 2SF contains a DS ROM and requires a player that uses a DS emulator to load that ROM and play the music, while NCSF only contains the SDAT
 and uses code from a decompilation of Pokémon Diamond to play the music. 2SF could also technically play any format of DS music, while
 NCSF specifically only handles music in the SDAT container format.
@@ -59,9 +59,9 @@ DS ARM7 BIOS, along with a few other concepts) and more recently the above menti
 
 ## How to use these?
 
-The libraries and utilities in this repository are written in .NET, and currently require [.NET 9][.NET]. To build, you will need to have
-the [.NET 9 SDK][.NET] installed. You can either download and use the command-line version, or you can use Visual Studio 2022. If you wish
-to just use the pre-built binaries, you only need to ensure you have the [.NET 9 Runtime][.NET] installed.
+The libraries and utilities in this repository are written in .NET, and currently require [.NET 10][.NET]. To build, you will need to have
+the [.NET 10 SDK][.NET] installed. You can either download and use the command-line version, or you can use Visual Studio 2026. If you wish
+to just use the pre-built binaries, you only need to ensure you have the [.NET 10 Runtime][.NET] installed.
 
 **NOTE:** There are currently no pre-built binaries, this will be corrected in the future once the tools
 are no longer a Work In Progress.
@@ -81,7 +81,7 @@ I can be contacted about these libraries and utilties in the following ways:
 ```
 The MIT License (MIT)
 
-Copyright (c) 2013-2025 Naram "CyberBotX" Qashat
+Copyright (c) 2013-2026 Naram "CyberBotX" Qashat
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

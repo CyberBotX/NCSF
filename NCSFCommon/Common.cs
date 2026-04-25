@@ -1,35 +1,21 @@
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using CommunityToolkit.Diagnostics;
 using CommunityToolkit.HighPerformance;
 using DotNext;
+using DotNext.Numerics;
 
 namespace NCSFCommon;
 
 public static class Common
 {
-	public static class ListMemory<T>
+	class ListProxy<T>
 	{
-		// NOTE: This is currently valid with .NET 7, but is A) unsafe and 2) not guaranteed to continue to work in future .NET versions.
-		// Chances are, though, it will probably continue to work, as both _items and _size are listed as part of binary serialization and
-		// to not be renamed.
-		static readonly Lazy<Func<List<T>, Memory<T>>> asMemory = new(static () =>
-		{
-			var listType = typeof(List<T>);
-			var listExp = Expression.Parameter(listType, "list");
-			return Expression.Lambda<Func<List<T>, Memory<T>>>(
-				Expression.New(
-					typeof(Memory<T>).GetConstructor([typeof(T[]), typeof(int), typeof(int)])!,
-					Expression.Field(listExp, listType.GetField("_items", BindingFlags.NonPublic | BindingFlags.Instance)!),
-					Expression.Constant(0),
-					Expression.Field(listExp, listType.GetField("_size", BindingFlags.NonPublic | BindingFlags.Instance)!)
-				),
-				listExp
-			).Compile();
-		});
-
-		public static Func<List<T>, Memory<T>> AsMemory => ListMemory<T>.asMemory.Value;
+		internal required T[] _items;
+		internal int _size;
+		internal int _version;
 	}
 
 	/// <summary>
@@ -37,12 +23,18 @@ public static class Common
 	/// Items should not be added or removed from the <see cref="List{T}" /> while the <see cref="Memory{T}" /> is in use.
 	/// </summary>
 	/// <remarks>
-	/// This method is based entirely off of the source code for <see cref="System.Runtime.InteropServices.CollectionsMarshal.AsSpan" />,
-	/// but to create a <see cref="Memory{T}" /> instead. It is valid with at least .NET 7, but it uses reflection to obtain internal
-	/// fields on <see cref="List{T}" /> and is not guaranteed to continue to work in future .NET versions.
+	/// This method is based off of the source code for <see cref="System.Runtime.InteropServices.CollectionsMarshal.AsSpan" />, but to
+	/// create a <see cref="Memory{T}" /> instead and without all the extra checks. It is valid with at least .NET 5, but it relies on the
+	/// internal fields of <see cref="List{T}" /> and is not guaranteed to continue to work in future .NET versions. It is likely to still
+	/// work, though, as both _items and _size are listed as part of binary serialization. This technique is found in multiple places
+	/// online.
 	/// </remarks>
 	/// <param name="list">The list to get the data view over.</param>
-	public static Memory<T> AsMemory<T>(this List<T> list) => ListMemory<T>.AsMemory(list);
+	public static Memory<T> AsMemory<T>(this List<T> list)
+	{
+		var proxy = Unsafe.As<List<T>, ListProxy<T>>(ref list);
+		return new(proxy._items, 0, proxy._size);
+	}
 
 	/// <summary>
 	/// Replacement for removed ToByte method from DotNext's EnumConverter, converts an enum type to a <see langword="byte" />.
@@ -50,7 +42,7 @@ public static class Common
 	/// <typeparam name="T">The enum type to convert from.</typeparam>
 	/// <param name="enum">The enum to convert from.</param>
 	/// <returns>The enum as a <see langword="byte" />.</returns>
-	public static byte ToByte<T>(this T @enum) where T : struct, Enum => EnumConverter.FromEnum<T, byte>(@enum);
+	public static byte ToByte<T>(this T @enum) where T : struct, Enum => new Enum<T>(@enum).ConvertChecked<byte>();
 
 	/// <summary>
 	/// Replacement for removed ToEnum method from DotNext's EnumConverter, converts a <see langword="byte" /> byte to an enum.
@@ -58,7 +50,7 @@ public static class Common
 	/// <typeparam name="T">The enum type to convert to.</typeparam>
 	/// <param name="num">The <see langword="byte" /> to convert to an enum.</param>
 	/// <returns>The <see langword="byte" /> as an enum.</returns>
-	public static T ToEnum<T>(this byte num) where T : struct, Enum => EnumConverter.ToEnum<T, byte>(num);
+	public static T ToEnum<T>(this byte num) where T : struct, Enum => Enum<T>.CreateChecked(num);
 
 	/// <summary>
 	/// "DATA" as bytes.
