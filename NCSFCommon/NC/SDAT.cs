@@ -983,7 +983,7 @@ public class SDAT : NDSStandardHeader
 				if (!SYMBEntry.StartsWith("SSEQ"))
 					sseq.Filename = $"{i:X4} - {SYMBEntry}";
 			}
-			bankSYMBEntries = this.SYMBSection!.BANKRecord.Entries;
+			bankSYMBEntries = this.SYMBSection.BANKRecord.Entries;
 			bankINFOEntries = this.INFOSection.BANKRecord.Entries;
 			for (uint i = 0, num = (uint)SBNKsToKeep.Count; i < num; ++i)
 			{
@@ -994,7 +994,7 @@ public class SDAT : NDSStandardHeader
 					this.SYMBSection.BANKRecord.SetEntry(i, (SYMBOffset, $"SBNK{INFOEntry!.FileID:X4}"));
 				}
 			}
-			wavearcSYMBEntries = this.SYMBSection!.WAVEARCRecord.Entries;
+			wavearcSYMBEntries = this.SYMBSection.WAVEARCRecord.Entries;
 			wavearcINFOEntries = this.INFOSection.WAVEARCRecord.Entries;
 			for (uint i = 0, num = (uint)SWARsToKeep.Count; i < num; ++i)
 			{
@@ -1005,7 +1005,7 @@ public class SDAT : NDSStandardHeader
 					this.SYMBSection.WAVEARCRecord.SetEntry(i, (SYMBOffset, $"SWAR{INFOEntry!.FileID:X4}"));
 				}
 			}
-			playerSYMBEntries = this.SYMBSection!.PLAYERRecord.Entries;
+			playerSYMBEntries = this.SYMBSection.PLAYERRecord.Entries;
 			for (uint i = 0, num = (uint)PLAYERsToKeep.Count; i < num; ++i)
 			{
 				var (SYMBOffset, SYMBEntry) = playerSYMBEntries[(int)i];

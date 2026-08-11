@@ -101,7 +101,7 @@ public class Player : NCSFCommon.Player
 	{
 		for (int i = 0; i < Player.TrackCount; ++i)
 		{
-			var track = (this.GetTrack(i) as Track)!;
+			var track = this.GetTrack(i) as Track;
 			if (track is not null && track.CurrentPos != -1)
 			{
 				if (!track.StepTicks())

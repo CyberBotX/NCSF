@@ -173,7 +173,7 @@ public static class Program
 				using var playbackDevice = audioEngine.InitializePlaybackDevice(selectedDeviceInfo, format);
 
 				using NCSFPlayerStream stream = new(args.ArgInput!, (uint)sampleRate, interpolation, skipSilence, defaultLengthInMS,
-					defaultFadeInMS, replayGain!.Value, clipProtect!.Value, false, volume, channelMutes, trackMutes, false);
+					defaultFadeInMS, replayGain.Value, clipProtect.Value, false, volume, channelMutes, trackMutes, false);
 				using RawDataProvider provider = new(stream, SampleFormat.F32);
 				SoundPlayer player = new(audioEngine, format, provider);
 
@@ -267,7 +267,7 @@ public static class Program
 					return 1;
 				}
 				using NCSFPlayerStream stream = new(args.ArgInput!, (uint)sampleRate, interpolation, skipSilence, defaultLengthInMS,
-					defaultFadeInMS, replayGain!.Value, clipProtect!.Value, args.OptForever, volume, channelMutes, trackMutes, false);
+					defaultFadeInMS, replayGain.Value, clipProtect.Value, args.OptForever, volume, channelMutes, trackMutes, false);
 				Stream output;
 				int bitrate = -1;
 				if (args.OptOutput == "-")
