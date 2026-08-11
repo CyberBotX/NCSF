@@ -174,7 +174,7 @@ public static class Program
 
 				using NCSFPlayerStream stream = new(args.ArgInput!, (uint)sampleRate, interpolation, skipSilence, defaultLengthInMS,
 					defaultFadeInMS, replayGain!.Value, clipProtect!.Value, false, volume, channelMutes, trackMutes, false);
-				using RawDataProvider provider = new(stream, SampleFormat.F32, sampleRate, 2);
+				using RawDataProvider provider = new(stream, SampleFormat.F32);
 				SoundPlayer player = new(audioEngine, format, provider);
 
 				Console.WriteLine("Current song");

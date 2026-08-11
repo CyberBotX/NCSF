@@ -21,13 +21,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="docopt.net" Version="0.8.1" />
-    <PackageReference Include="DotNext.Unsafe" Version="5.26.0" />
+    <PackageReference Include="docopt.net" Version="0.8.3" />
+    <PackageReference Include="DotNext.Unsafe" Version="5.26.2" />
     <PackageReference Include="EnumUtilitiesGenerator" Version="0.1.6">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="SoundFlow" Version="1.2.1" />
+    <PackageReference Include="SoundFlow" Version="1.4.1" />
   </ItemGroup>
 
   <ItemGroup>

@@ -14,8 +14,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="docopt.net" Version="0.8.1" />
-    <PackageReference Include="DotNext.Unsafe" Version="5.26.0" />
+    <PackageReference Include="docopt.net" Version="0.8.3" />
+    <PackageReference Include="DotNext.Unsafe" Version="5.26.2" />
   </ItemGroup>
 
   <ItemGroup>
