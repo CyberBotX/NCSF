@@ -390,7 +390,10 @@ public class Track : NCSFCommon.Track
 
 		bool usePatch0 = false;
 
-		Track track = new();
+		Track track = new()
+		{
+			Player = new Player()
+		};
 		track.Init();
 		track.Start(data, 0);
 		int dataLength = data.Length;
