@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -15,7 +15,7 @@
 
   <ItemGroup>
     <PackageReference Include="docopt.net" Version="0.8.3" />
-    <PackageReference Include="DotNext.Unsafe" Version="6.1.0" />
+    <PackageReference Include="DotNext.Unsafe" Version="6.6.1" />
   </ItemGroup>
 
   <ItemGroup>
