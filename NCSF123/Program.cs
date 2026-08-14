@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using DocoptNet;
 using NCSFPlayer;
 using SoundFlow.Backends.MiniAudio;

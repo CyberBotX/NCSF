@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using CommunityToolkit.Diagnostics;
 using CommunityToolkit.HighPerformance;
@@ -24,11 +25,11 @@ public static class Common
 		/// Items should not be added or removed from the <see cref="List{T}" /> while the <see cref="Memory{T}" /> is in use.
 		/// </summary>
 		/// <remarks>
-		/// This method is based off of the source code for <see cref="System.Runtime.InteropServices.CollectionsMarshal.AsSpan" />, but to
-		/// create a <see cref="Memory{T}" /> instead and without all the extra checks. It is valid with at least .NET 5, but it relies on the
-		/// internal fields of <see cref="List{T}" /> and is not guaranteed to continue to work in future .NET versions. It is likely to still
-		/// work, though, as both _items and _size are listed as part of binary serialization. This technique is found in multiple places
-		/// online.
+		/// This method is based off of the source code for <see cref="CollectionsMarshal.AsSpan" />, but to create a
+		/// <see cref="Memory{T}" /> instead and without all the extra checks. It is valid with at least .NET 5, but it relies on the
+		/// internal fields of <see cref="List{T}" /> and is not guaranteed to continue to work in future .NET versions. It is likely to
+		/// still work, though, as both _items and _size are listed as part of binary serialization. This technique is found in multiple
+		/// places online.
 		/// </remarks>
 		public Memory<T> AsMemory()
 		{
@@ -154,13 +155,24 @@ public static class Common
 	public static bool VerifyHeader(ReadOnlySpan<byte> actual, ReadOnlySpan<byte> expected) => actual.SequenceEqual(expected);
 
 	/// <summary>
+	/// Cache of regular expressions to try to speed up processing of wildcards.
+	/// </summary>
+	static readonly Dictionary<string, Regex> regexCache = [];
+
+	/// <summary>
 	/// Converts the given wildcard string (which contains "*" for matching any number of characters and "?" for matching a single
 	/// character) into a <see cref="Regex" />.
 	/// </summary>
 	/// <param name="wildcard">The wildcard to convert.</param>
 	/// <returns>The <see cref="Regex" /> of the wildcard.</returns>
-	public static Regex WildcardStringToRegex(string wildcard) =>
-		new($@"^{wildcard.Replace("?", ".").Replace("*", ".*")}$", RegexOptions.Compiled);
+	public static Regex WildcardStringToRegex(string wildcard)
+	{
+		string regexString = $@"^{wildcard.Replace("?", ".").Replace("*", ".*")}$";
+		ref var regex = ref CollectionsMarshal.GetValueRefOrAddDefault(Common.regexCache, regexString, out bool exists);
+		if (!exists)
+			regex = new(regexString, RegexOptions.Compiled);
+		return regex!;
+	}
 
 	/// <summary>
 	/// How a file should be kept.
