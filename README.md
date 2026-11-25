@@ -1,6 +1,6 @@
 Primary repository on [GitHub](https://github.com/CyberBotX/NCSF).
 
-[.NET]: https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+[.NET]: https://dotnet.microsoft.com/en-us/download/dotnet/11.0
 
 # NCSF
 
@@ -59,9 +59,9 @@ DS ARM7 BIOS, along with a few other concepts) and more recently the above menti
 
 ## How to use these?
 
-The libraries and utilities in this repository are written in .NET, and currently require [.NET 10][.NET]. To build, you will need to have
-the [.NET 10 SDK][.NET] installed. You can either download and use the command-line version, or you can use Visual Studio 2026. If you wish
-to just use the pre-built binaries, you only need to ensure you have the [.NET 10 Runtime][.NET] installed.
+The libraries and utilities in this repository are written in .NET, and currently require [.NET 11][.NET]. To build, you will need to have
+the [.NET 11 SDK][.NET] installed. You can either download and use the command-line version, or you can use Visual Studio 2026. If you wish
+to just use the pre-built binaries, you only need to ensure you have the [.NET 11 Runtime][.NET] installed.
 
 **NOTE:** There are currently no pre-built binaries, this will be corrected in the future once the tools
 are no longer a Work In Progress.

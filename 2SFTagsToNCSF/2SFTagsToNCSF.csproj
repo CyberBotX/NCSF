@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>_2SFTagsToNCSF</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -15,7 +15,7 @@
 
   <ItemGroup>
     <PackageReference Include="docopt.net" Version="0.8.3" />
-    <PackageReference Include="DotNext.Unsafe" Version="6.6.1" />
+    <PackageReference Include="DotNext.Unsafe" Version="6.13.0" />
   </ItemGroup>
 
   <ItemGroup>
